@@ -1,0 +1,24 @@
+import streamlit as st
+import joblib
+
+# load model
+model = joblib.load("model.pkl")
+tfidf = joblib.load("tfidf.pkl")
+
+st.set_page_config(page_title="Spam Detection App")
+
+st.title("📩 NLP Spam Detection System")
+
+st.write("Enter a message and check if it's Spam or Not")
+
+text = st.text_area("Enter Message")
+
+if st.button("Predict"):
+    vector = tfidf.transform([text])
+    prediction = model.predict(vector)
+
+    if prediction[0] == 1:
+        st.error("🚨 Spam Message")
+    else:
+        st.success("✅ Not Spam")
+        
